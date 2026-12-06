@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nerys Transportes — Mudanças residenciais e interestaduais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --page-bg: #eef1f5;
+        --page-ink: #16283d;
+        --page-muted: #5a6b7d;
+        --page-card: #ffffff;
+        --page-line: #d7dee7;
+        /* Paleta do site — azul dominante */
+        --navy: #0a2242;
+        --navy-2: #0e2d57;
+        --red: #1668c4;
+        --red-dark: #0d4f9c;
+        --wa: #1faa55;
+        --wa-dark: #178a44;
+        --gold: #d9a441;
+        --ink: #1b2a3a;
+        --muted: #55677a;
+        --soft: #f2f5f8;
+        --line: #dde4ec;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-bg: #0d141d;
+          --page-ink: #e8eef5;
+          --page-muted: #9db0c4;
+          --page-card: #16222f;
+          --page-line: #2a3a4d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--page-ink);
+        font-family: "Barlow", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+
+
+      /* ---------- Site ---------- */
+      .site { font-family: "Barlow", system-ui, sans-serif; color: var(--ink); background: #fff; }
+      .site h1, .site h2, .site h3 { font-family: "Barlow Condensed", sans-serif; margin: 0; line-height: 1.08; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+      .topbar { background: var(--navy); color: #dbe6f2; font-size: 14px; }
+      .topbar .wrap { display: flex; justify-content: space-between; gap: 12px; padding-top: 7px; padding-bottom: 7px; flex-wrap: wrap; }
+      .topbar a { color: #fff; font-weight: 600; text-decoration: none; }
+
+      .site-header {
+        position: sticky; top: 0; z-index: 40; background: #fff;
+        border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(10,34,66,.06);
+      }
+      .site-header .wrap { display: flex; align-items: center; gap: 22px; min-height: 68px; }
+      .brand { text-decoration: none; line-height: 1; flex-shrink: 0; }
+      .brand .b-name { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: .02em; color: var(--navy); }
+      .brand .b-name em { font-style: normal; color: var(--red); }
+      .brand .b-sub { display: block; font-size: 11px; font-weight: 600; letter-spacing: .34em; color: var(--muted); margin-top: 2px; }
+      .main-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .main-nav a.nav-link { text-decoration: none; font-weight: 600; font-size: 15.5px; color: var(--ink); padding: 10px 11px; border-radius: 6px; display: inline-flex; align-items: center; min-height: 40px; }
+      .main-nav a.nav-link:hover { background: var(--soft); color: var(--navy); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font-weight: 700; font-size: 16px; text-decoration: none; border: 0; cursor: pointer;
+        padding: 12px 22px; border-radius: 8px; min-height: 48px; transition: background .15s ease, transform .15s ease;
+      }
+      .btn svg { flex-shrink: 0; }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-wa:hover { background: var(--wa-dark); }
+      .btn-red { background: var(--red); color: #fff; }
+      .btn-red:hover { background: var(--red-dark); }
+      .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.85); }
+      .btn-ghost:hover { background: rgba(255,255,255,.12); }
+      .btn-sm { padding: 9px 18px; min-height: 44px; font-size: 15px; }
+      .nav-toggle { display: none; margin-left: auto; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; width: 46px; height: 46px; cursor: pointer; align-items: center; justify-content: center; }
+
+      /* Hero */
+      .hero { position: relative; color: #fff; overflow: hidden; }
+      .hero img.bg, .hero video.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(7,26,51,.93) 30%, rgba(7,26,51,.62) 62%, rgba(7,26,51,.28)); }
+      .hero .wrap { position: relative; z-index: 2; padding-top: 74px; padding-bottom: 84px; }
+      .hero .kicker { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+      .hero h1 { font-size: clamp(42px, 6vw, 66px); font-weight: 700; text-transform: uppercase; max-width: 640px; margin-top: 20px; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+      .hero h1 .hl { color: #7ab8ff; }
+      .hero-rating { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); border-radius: 10px; padding: 9px 16px; font-size: 15.5px; font-weight: 600; text-decoration: none; }
+      .hero-rating .stars { color: #ffc531; letter-spacing: 2px; font-size: 17px; }
+      .hero-rating:hover { background: rgba(255,255,255,.18); }
+      .hero p.lead { font-size: 19.5px; max-width: 560px; color: #e6eef7; margin: 16px 0 28px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero-points { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; font-size: 15.5px; font-weight: 600; }
+      .hero-points span { display: inline-flex; align-items: center; gap: 8px; }
+      .hero-points svg { color: #7ee2a8; }
+
+      /* Barra de orçamento rápido */
+      .quote { background: var(--navy); color: #fff; }
+      .quote .wrap { padding-top: 26px; padding-bottom: 26px; }
+      .quote h2 { font-size: 26px; text-transform: uppercase; letter-spacing: .01em; }
+      .quote p { margin: 4px 0 16px; color: #c9d7e8; font-size: 15.5px; }
+      .quote-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+      .quote-form label { display: block; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #9fb8d4; margin-bottom: 5px; }
+      .quote-form input {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: #fff; border: 2px solid transparent; border-radius: 8px; padding: 11px 14px; min-height: 48px;
+      }
+      .quote-form input:focus { outline: none; border-color: var(--red); }
+      .quote-form .qf-btn { align-self: end; }
+
+      /* Seções */
+      .section { padding: 68px 0; }
+      .section.alt { background: var(--soft); }
+      .section.tint { background: #e9f1fa; }
+      .section.tint .card { box-shadow: 0 10px 24px rgba(10,34,66,.08); }
+      .section.tint .faq-item { box-shadow: 0 6px 16px rgba(10,34,66,.05); }
+      .section.dark { background: linear-gradient(135deg, #071a33 0%, var(--navy) 55%, var(--navy-2) 100%); }
+      .section.dark .section-head .tag { color: var(--gold); }
+      .section.dark .section-head h2 { color: #fff; }
+      .section.dark .section-head p { color: #c9d7e8; }
+      .section.dark .diff { border: 2px solid #14161a; box-shadow: 0 16px 34px rgba(0,0,0,.28); }
+      .section-head { max-width: 640px; margin-bottom: 34px; }
+      .section-head .tag { color: var(--red); font-weight: 700; font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; }
+      .section-head h2 { font-size: clamp(32px, 4vw, 42px); font-weight: 700; text-transform: uppercase; color: var(--navy); margin-top: 6px; }
+      .section-head p { color: var(--muted); margin: 10px 0 0; font-size: 17.5px; }
+
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .card { background: #fff; border: 2px solid #14161a; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+      .section:not(.alt) .card { background: #fff; }
+      .card img, .card video { width: 100%; height: 190px; object-fit: cover; display: block; }
+      .card img { animation: cardPan 14s ease-in-out infinite alternate; }
+      @keyframes cardPan { from { object-position: 50% 32%; } to { object-position: 50% 68%; } }
+      .card .card-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .card h3 { font-size: 24px; font-weight: 600; color: var(--navy); }
+      .card p { margin: 0; color: var(--muted); font-size: 16px; flex: 1; }
+      .card a.card-link { color: var(--red); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+
+      .diffs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .diff { background: #fff; border: 2px solid #14161a; border-radius: 12px; padding: 22px; }
+      .diff .ic { width: 48px; height: 48px; border-radius: 10px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+      .diff h3 { font-size: 22px; font-weight: 600; color: var(--navy); }
+      .diff p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
+
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+      .step { background: var(--navy); color: #fff; border: 2px solid #14161a; border-radius: 12px; padding: 24px 22px; position: relative; }
+      .step .num { font-family: "Barlow Condensed", sans-serif; font-size: 52px; font-weight: 700; color: rgba(255,255,255,.22); line-height: 1; }
+      .step h3 { font-size: 23px; font-weight: 600; margin-top: 8px; }
+      .step p { margin: 6px 0 0; color: #c9d7e8; font-size: 15.5px; }
+
+      .coverage { display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; }
+      .coverage img, .coverage video { border-radius: 12px; width: 100%; height: 340px; object-fit: cover; display: block; border: 2px solid #14161a; }
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+      .chip { background: #fff; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 600; font-size: 15px; padding: 7px 15px; border-radius: 999px; }
+      /* Pagamento */
+      .pay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .pay-card { background: #fff; border: 2px solid #14161a; border-radius: 12px; padding: 24px 22px; }
+      .pay-card .ic { width: 48px; height: 48px; border-radius: 10px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+      .pay-card h3 { font-size: 22px; font-weight: 600; color: var(--navy); }
+      .pay-card p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
+      .pay-split { margin-top: 20px; background: var(--navy); color: #fff; border: 2px solid #14161a; border-radius: 12px; padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+      .pay-step { display: flex; align-items: center; gap: 14px; }
+      .pay-pct { font-family: "Barlow Condensed", sans-serif; font-size: 48px; font-weight: 700; color: #7ab8ff; line-height: 1; }
+      .pay-step .pay-txt { max-width: 230px; color: #dbe6f2; font-size: 15.5px; line-height: 1.4; }
+      .pay-arrow { font-size: 26px; color: #7ab8ff; font-weight: 700; }
+      .pay-note { flex-basis: 100%; margin: 6px 0 0; color: #9fb8d4; font-size: 14.5px; }
+
+      .coverage ul { margin: 16px 0 0; padding: 0; list-style: none; }
+      .coverage li { padding: 7px 0 7px 30px; position: relative; color: var(--ink); font-size: 16.5px; border-bottom: 1px dashed var(--line); }
+      .coverage li:last-child { border-bottom: 0; }
+      .coverage li svg { position: absolute; left: 0; top: 10px; color: var(--wa); }
+
+      .testimonial { background: var(--navy); color: #fff; border: 2px solid #14161a; border-radius: 14px; padding: 38px 40px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+      .testimonial .avatar { width: 84px; height: 84px; border-radius: 50%; background: var(--red); color: #fff; font-family: "Barlow Condensed", sans-serif; font-size: 32px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+      .testimonial .stars { color: #ffc531; font-size: 20px; letter-spacing: 3px; }
+      .testimonial blockquote { margin: 8px 0 10px; font-size: 20px; line-height: 1.45; }
+      .testimonial .who { color: #c9d7e8; font-size: 15.5px; }
+      .testimonial .who strong { color: #fff; }
+
+      .faq-list { max-width: 820px; }
+      .faq-item { border: 2px solid #14161a; border-radius: 10px; margin-bottom: 10px; background: #fff; overflow: hidden; }
+      .faq-q { width: 100%; background: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 17.5px; color: var(--navy); text-align: left; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 52px; }
+      .faq-q .chev { transition: transform .2s ease; flex-shrink: 0; color: var(--red); }
+      .faq-item.open .faq-q .chev { transform: rotate(180deg); }
+      .faq-a { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 16px; }
+      .faq-item.open .faq-a { display: block; }
+
+      .final-cta { position: relative; overflow: hidden; background: var(--navy); color: #fff; text-align: center; padding: 56px 22px; }
+      .final-cta video.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .final-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(10,34,66,.95) 0%, rgba(13,79,156,.85) 60%, rgba(22,104,196,.78) 100%); }
+      .final-cta-inner { position: relative; z-index: 2; }
+      .final-cta h2 { font-size: clamp(32px, 4.4vw, 46px); font-weight: 700; text-transform: uppercase; }
+      .final-cta p { color: #d3e6fb; font-size: 18px; margin: 10px auto 24px; max-width: 520px; }
+      .final-cta .btn { background: #fff; color: var(--red-dark); }
+      .final-cta .btn:hover { background: #e3efff; }
+      .btn-wa-final {
+        display: inline-flex; align-items: center; gap: 16px; text-align: left;
+        background: linear-gradient(135deg, #27c662 0%, #1faa55 48%, #128c46 100%);
+        color: #fff; text-decoration: none;
+        padding: 15px 32px 15px 17px; border-radius: 16px; min-height: 74px;
+        border: 1px solid rgba(255,255,255,.28);
+        box-shadow: 0 18px 38px rgba(6,52,26,.45), inset 0 1px 0 rgba(255,255,255,.35);
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+      .btn-wa-final:hover { transform: translateY(-2px); box-shadow: 0 24px 46px rgba(6,52,26,.5), inset 0 1px 0 rgba(255,255,255,.35); }
+      .btn-wa-final .wa-ic {
+        width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+        background: #fff; color: #1eb85a;
+        box-shadow: 0 5px 14px rgba(6,52,26,.35), inset 0 0 0 1px rgba(18,140,70,.12);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .btn-wa-final .wa-txt { display: flex; flex-direction: column; line-height: 1.12; }
+      .btn-wa-final .wa-label { font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #dcf6e5; }
+      .btn-wa-final .wa-num { font-family: "Barlow Condensed", sans-serif; font-size: 31px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; margin-top: 2px; }
+      @media (max-width: 600px) {
+        .btn-wa-final { padding: 13px 24px 13px 14px; gap: 13px; min-height: 68px; max-width: 100%; }
+        .btn-wa-final .wa-ic { width: 43px; height: 43px; }
+        .btn-wa-final .wa-num { font-size: 27px; }
+      }
+
+      /* Rastreamento */
+      .track { background: linear-gradient(120deg, #071a33 0%, var(--navy-2) 55%, #11457f 100%); color: #fff; }
+      .track .wrap { padding-top: 52px; padding-bottom: 52px; }
+      .track-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 38px; align-items: center; }
+      .track .tag { color: #7ab8ff; font-weight: 700; font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; }
+      .track h2 { font-size: clamp(30px, 4vw, 40px); font-weight: 700; text-transform: uppercase; margin-top: 6px; }
+      .track .track-lead { color: #c9d7e8; font-size: 17.5px; margin: 12px 0 0; max-width: 480px; }
+      .track-points { list-style: none; margin: 22px 0 0; padding: 0; }
+      .track-points li { display: flex; gap: 11px; align-items: flex-start; padding: 8px 0; font-size: 16.5px; }
+      .track-points svg { color: #7ee2a8; flex-shrink: 0; margin-top: 3px; }
+      .track-card { background: #fff; color: var(--ink); border: 2px solid #14161a; border-radius: 14px; padding: 28px; box-shadow: 0 18px 44px rgba(0,0,0,.3); }
+      .track-card h3 { font-size: 25px; font-weight: 600; color: var(--navy); }
+      .track-card p { color: var(--muted); font-size: 15.5px; margin: 6px 0 18px; }
+      .track-card label { display: block; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+      .track-card input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--soft); border: 2px solid var(--line); border-radius: 8px; padding: 11px 14px; min-height: 48px; margin-bottom: 12px; }
+      .track-card input:focus { outline: none; border-color: var(--red); background: #fff; }
+      .track-card .btn { width: 100%; }
+      .track-card .track-note { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
+
+      /* Vídeo */
+      .video-grid { display: grid; grid-template-columns: 1fr auto; gap: 44px; align-items: center; }
+      .video-frame { width: min(320px, 78vw); }
+      .video-frame video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 3px solid #14161a; background: #0a2242; box-shadow: 0 20px 46px rgba(10,34,66,.28); display: block; }
+      .video-frame .video-note { display: block; text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 10px; }
+      .video-points { list-style: none; margin: 20px 0 26px; padding: 0; }
+      .video-points li { display: flex; gap: 11px; align-items: flex-start; padding: 7px 0; font-size: 16.5px; }
+      .video-points svg { color: var(--wa); flex-shrink: 0; margin-top: 3px; }
+
+      /* Avaliações */
+      .rev-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+      .rev-stat { background: var(--navy); color: #fff; border: 2px solid #14161a; border-radius: 12px; padding: 26px 24px; text-align: center; }
+      .rev-stat .big { font-family: "Barlow Condensed", sans-serif; font-size: 52px; font-weight: 700; line-height: 1; }
+      .rev-stat .big .stars { color: #ffc531; font-size: 34px; letter-spacing: 3px; }
+      .rev-stat p { margin: 8px 0 0; font-size: 16px; font-weight: 600; }
+      .rev-stat span { display: block; margin-top: 3px; color: #9fb8d4; font-size: 14px; }
+      .rev-cta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #fff; border: 2px solid #14161a; border-radius: 12px; padding: 20px 24px; }
+      .rev-cta p { margin: 0; font-size: 16.5px; color: var(--ink); }
+      .rev-cta p strong { color: var(--navy); }
+
+      .site-footer { background: var(--navy); color: #c9d7e8; }
+      .site-footer .wrap { padding-top: 44px; padding-bottom: 30px; }
+      .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 28px; }
+      .foot-grid h3 { color: #fff; font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+      .foot-grid a { color: #c9d7e8; text-decoration: none; display: inline-flex; align-items: center; min-height: 34px; }
+      .foot-grid a:hover { color: #fff; text-decoration: underline; }
+      .foot-grid ul { list-style: none; margin: 0; padding: 0; }
+      .foot-grid p { margin: 0 0 8px; font-size: 15.5px; }
+      .foot-bottom { border-top: 1px solid rgba(255,255,255,.16); margin-top: 30px; padding-top: 18px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: space-between; }
+
+      .wa-float {
+        position: fixed; right: 22px; bottom: 22px; z-index: 999;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--wa); color: #fff; text-decoration: none;
+        width: 60px; height: 60px; min-height: 60px; padding: 0; border-radius: 50%;
+        box-shadow: 0 10px 26px rgba(23,138,68,.45);
+        transition: background .15s ease, transform .15s ease;
+      }
+      .wa-float::before {
+        content: ""; position: absolute; inset: 0; border-radius: 50%;
+        animation: waPulse 2.4s ease-out infinite; pointer-events: none;
+      }
+      @keyframes waPulse {
+        0% { box-shadow: 0 0 0 0 rgba(31,170,85,.45); }
+        70% { box-shadow: 0 0 0 14px rgba(31,170,85,0); }
+        100% { box-shadow: 0 0 0 0 rgba(31,170,85,0); }
+      }
+      .wa-float:hover { background: var(--wa-dark); transform: translateY(-2px); }
+      .wa-float svg {
+        fill: #fff;
+        width: 32px; height: 32px; flex-shrink: 0;
+      }
+
+
+      @media (max-width: 900px) {
+        .track-grid, .video-grid { grid-template-columns: 1fr; }
+        .pay-grid { grid-template-columns: 1fr; }
+        .pay-arrow { display: none; }
+        .video-frame { margin: 0 auto; }
+        .rev-band { grid-template-columns: 1fr; }
+        .cards { grid-template-columns: repeat(2, 1fr); }
+        .diffs, .steps { grid-template-columns: repeat(2, 1fr); }
+        .foot-grid { grid-template-columns: 1fr 1fr; }
+        .coverage { grid-template-columns: 1fr; }
+        .main-nav { display: none; }
+        .main-nav.open {
+          display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+          position: absolute; top: 100%; left: 0; right: 0; background: #fff;
+          border-bottom: 1px solid var(--line); padding: 12px 16px 16px; box-shadow: 0 18px 30px rgba(10,34,66,.14);
+        }
+        .site-header .wrap { position: relative; }
+        .nav-toggle { display: inline-flex; }
+        .main-nav .btn { margin-top: 8px; }
+      }
+      @media (max-width: 600px) {
+        .cards { grid-template-columns: 1fr; }
+        .quote-form { grid-template-columns: 1fr; }
+        .testimonial { grid-template-columns: 1fr; padding: 30px 24px; }
+        .hero .wrap { padding-top: 52px; padding-bottom: 60px; }
+        .foot-grid { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .card img { animation: none; }
+        .wa-float::before { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+        <!-- ===== SITE NERYS TRANSPORTES ===== -->
+        <div class="site" id="site">
+          <div class="topbar">
+            <div class="wrap">
+              <span>Atendimento em todo o Brasil · Base no Vale do Paraíba (SP)</span>
+              <span>WhatsApp: <a href="https://wa.me/5512981345142" target="_blank" rel="noopener">(12) 98134-5142</a></span>
+            </div>
+          </div>
+
+          <header class="site-header">
+            <div class="wrap">
+              <a class="brand" href="#site">
+                <span class="b-name">NERYS<em>.</em></span>
+                <span class="b-sub">TRANSPORTES</span>
+              </a>
+              <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a2242" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+              </button>
+              <nav class="main-nav" id="mainNav">
+                <a class="nav-link" href="#servicos">Serviços</a>
+                <a class="nav-link" href="#como-funciona">Como funciona</a>
+                <a class="nav-link" href="#rastreio">Rastreio</a>
+                <a class="nav-link" href="#avaliacoes">Avaliações</a>
+                <a class="nav-link" href="#pagamento">Pagamento</a>
+                <a class="nav-link" href="#faq">Dúvidas</a>
+                <a class="btn btn-wa btn-sm" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20mudan%C3%A7a." target="_blank" rel="noopener">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                  Pedir orçamento
+                </a>
+              </nav>
+            </div>
+          </header>
+
+          <!-- Hero -->
+          <section class="hero">
+            <video class="bg" data-bg src="assets/video-01.mp4" poster="assets/poster-01.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+            <div class="wrap">
+              <span class="kicker">Mudanças residenciais e interestaduais</span>
+              <h1>Sua mudança para outro estado, <span class="hl">sem dor de cabeça</span></h1>
+              <p class="lead">A Nerys organiza sua mudança do início ao fim: embalagem, desmontagem, transporte e montagem no destino — com veículo certo para a sua rota e orçamento fechado antes da coleta.</p>
+              <div class="hero-actions">
+                <a class="btn btn-wa" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20mudan%C3%A7a." target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                  Solicitar orçamento rápido
+                </a>
+                <a class="btn btn-ghost" href="#rastreio">Rastrear minha mudança</a>
+              </div>
+              <div>
+                <a class="hero-rating" href="#avaliacoes">
+                  <span class="stars" aria-hidden="true">★★★★★</span>
+                  <span><strong>Clientes avaliam a Nerys com 5 estrelas</strong> no Google · ver avaliações</span>
+                </a>
+              </div>
+              <div class="hero-points">
+                <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 7 anos de experiência</span>
+                <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Atendimento em todo o Brasil</span>
+                <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Pagamento 70% na coleta e 30% na entrega</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Orçamento rápido -->
+          <section class="quote">
+            <div class="wrap">
+              <h2>Quanto custa a sua mudança?</h2>
+              <p>Informe a origem e o destino — a mensagem já abre pronta no WhatsApp da Nerys.</p>
+              <form class="quote-form" id="quoteForm">
+                <div>
+                  <label for="qFrom">Cidade de origem</label>
+                  <input id="qFrom" type="text" placeholder="Ex.: São José dos Campos/SP" autocomplete="off" />
+                </div>
+                <div>
+                  <label for="qTo">Cidade de destino</label>
+                  <input id="qTo" type="text" placeholder="Ex.: Belo Horizonte/MG" autocomplete="off" />
+                </div>
+                <button class="btn btn-red qf-btn" type="submit">Receber orçamento</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Rastreamento -->
+          <section class="track" id="rastreio">
+            <div class="wrap">
+              <div class="track-grid">
+                <div>
+                  <span class="tag">Rastreamento</span>
+                  <h2>Sua mudança acompanhada, do início ao fim</h2>
+                  <p class="track-lead">Segurança é saber onde estão os seus bens. O veículo da sua mudança viaja com rastreador, e você acompanha o andamento direto com a equipe da Nerys durante todo o trajeto.</p>
+                  <ul class="track-points">
+                    <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Veículo com rastreador durante todo o trajeto da sua mudança</li>
+                    <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Atualizações de status durante a viagem, pelo WhatsApp</li>
+                    <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Previsão de entrega combinada antes da coleta</li>
+                    <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Contato direto com a equipe responsável pela sua rota</li>
+                  </ul>
+                </div>
+                <form class="track-card" id="trackForm">
+                  <h3>Consultar o status da minha mudança</h3>
+                  <p>Informe como prefere se identificar e a consulta já abre pronta no WhatsApp da Nerys.</p>
+                  <label for="tId">Nome ou telefone da contratação</label>
+                  <input id="tId" type="text" placeholder="Ex.: Maria Silva ou (12) 99999-9999" autocomplete="off" />
+                  <button class="btn btn-wa" type="submit">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                    Consultar pelo WhatsApp
+                  </button>
+                  <p class="track-note">O veículo viaja com rastreador e as atualizações de posição e status são passadas pela equipe durante a viagem, conforme combinado antes da contratação.</p>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- Serviços -->
+          <section class="section tint" id="servicos">
+            <div class="wrap">
+              <div class="section-head">
+                <span class="tag">Serviços</span>
+                <h2>O que a Nerys faz por você</h2>
+                <p>Do apartamento na mesma cidade à mudança completa para outro estado — você contrata só o que precisa.</p>
+              </div>
+              <div class="cards">
+                <article class="card">
+                  <video data-bg src="assets/video-02.mp4" poster="assets/poster-02.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                  <div class="card-body">
+                    <h3>Mudanças interestaduais</h3>
+                    <p>Mudança residencial completa entre estados, com veículo e equipe definidos conforme a rota e o volume.</p>
+                    <a class="card-link" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20mudan%C3%A7a%20interestadual." target="_blank" rel="noopener">Pedir orçamento →</a>
+                  </div>
+                </article>
+                <article class="card">
+                  <video data-bg src="assets/video-03.mp4" poster="assets/poster-03.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                  <div class="card-body">
+                    <h3>Frete de retorno</h3>
+                    <p>Aproveite o caminhão que voltaria vazio na sua rota e reduza o custo do transporte da sua mudança ou carga.</p>
+                    <a class="card-link" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20saber%20sobre%20frete%20de%20retorno." target="_blank" rel="noopener">Consultar rotas →</a>
+                  </div>
+                </article>
+                <article class="card">
+                  <video data-bg src="assets/video-04.mp4" poster="assets/poster-04.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                  <div class="card-body">
+                    <h3>Embalagem profissional</h3>
+                    <p>Proteção completa para móveis, eletrodomésticos e itens delicados, com materiais adequados a cada peça.</p>
+                    <a class="card-link" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20com%20embalagem%20profissional." target="_blank" rel="noopener">Pedir orçamento →</a>
+                  </div>
+                </article>
+                <article class="card">
+                  <video data-bg src="assets/video-05.mp4" poster="assets/poster-05.png" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                  <div class="card-body">
+                    <h3>Desmontagem e montagem</h3>
+                    <p>Desmontamos na origem e montamos tudo de novo no destino: guarda-roupas, camas, mesas e estantes.</p>
+                    <a class="card-link" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Preciso%20de%20desmontagem%20e%20montagem%20de%20m%C3%B3veis." target="_blank" rel="noopener">Pedir orçamento →</a>
+                  </div>
+                </article>
+                <article class="card">
+                  <video data-bg src="assets/video-06.mp4" poster="assets/poster-06.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                  <div class="card-body">
+                    <h3>Mudanças empresariais</h3>
+                    <p>Transferência de escritórios, estoques e equipamentos com planejamento para sua empresa parar o mínimo possível.</p>
+                    <a class="card-link" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20mudan%C3%A7a%20empresarial." target="_blank" rel="noopener">Pedir orçamento →</a>
+                  </div>
+                </article>
+                <article class="card">
+                  <video data-bg src="assets/video-07.mp4" poster="assets/poster-07.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                  <div class="card-body">
+                    <h3>Mudanças locais e carretos</h3>
+                    <p>Atendimento ágil dentro da mesma cidade ou região: Fiorino, van ou caminhão, conforme o tamanho da sua mudança.</p>
+                    <a class="card-link" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20mudan%C3%A7a%20local%20ou%20carreto." target="_blank" rel="noopener">Pedir orçamento →</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- Diferenciais -->
+          <section class="section dark">
+            <div class="wrap">
+              <div class="section-head">
+                <span class="tag">Por que a Nerys</span>
+                <h2>Mudança organizada, do orçamento à entrega</h2>
+              </div>
+              <div class="diffs">
+                <div class="diff">
+                  <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                  <h3>Equipe especializada</h3>
+                  <p>Profissionais treinados para embalar, carregar e transportar seus itens com o máximo de cuidado.</p>
+                </div>
+                <div class="diff">
+                  <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                  <h3>Seguro de carga</h3>
+                  <p>Cobertura de carga disponível sob consulta, com condições confirmadas na proposta antes da contratação.</p>
+                </div>
+                <div class="diff">
+                  <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+                  <h3>Veículo certo para a rota</h3>
+                  <p>Fiorino, vans e caminhões de motoristas parceiros, selecionados conforme o volume e a distância.</p>
+                </div>
+                <div class="diff">
+                  <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+                  <h3>Acompanhamento combinado</h3>
+                  <p>Atualizações sobre a sua mudança combinadas antes da contratação, conforme a rota e o veículo.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Vídeo -->
+          <section class="section" id="video">
+            <div class="wrap">
+              <div class="video-grid">
+                <div>
+                  <div class="section-head" style="margin-bottom:0">
+                    <span class="tag">Vídeo</span>
+                    <h2>Veja uma mudança de perto</h2>
+                    <p>Do carregamento à organização dentro do baú: é assim que a sua mudança viaja — cada item protegido e amarrado antes do caminhão sair.</p>
+                  </div>
+                  <ul class="video-points">
+                    <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Móveis protegidos com plástico filme e materiais adequados</li>
+                    <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Carga organizada e amarrada dentro do baú</li>
+                    <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Acompanhamento da viagem combinado com você — <a href="#rastreio" style="color:var(--red);font-weight:700">veja como funciona o rastreio</a></li>
+                  </ul>
+                  <a class="btn btn-wa" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Vi%20o%20v%C3%ADdeo%20no%20site%20e%20quero%20um%20or%C3%A7amento%20de%20mudan%C3%A7a." target="_blank" rel="noopener">Quero um orçamento assim</a>
+                </div>
+                <div class="video-frame">
+                  <video src="assets/video-08.mp4" poster="assets/poster-08.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Vídeo de uma equipe carregando móveis protegidos para dentro do caminhão baú"></video>
+                  <span class="video-note">Vídeo ilustrativo do processo de carregamento</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Como funciona -->
+          <section class="section alt" id="como-funciona">
+            <div class="wrap">
+              <div class="section-head">
+                <span class="tag">Como funciona</span>
+                <h2>Sua mudança em 4 passos</h2>
+              </div>
+              <div class="steps">
+                <div class="step"><div class="num">1</div><h3>Orçamento</h3><p>Você informa origem, destino e os itens — por WhatsApp, com fotos ou vídeo da mudança.</p></div>
+                <div class="step"><div class="num">2</div><h3>Embalagem e desmontagem</h3><p>Proteção completa e catalogação item a item, quando contratadas na proposta.</p></div>
+                <div class="step"><div class="num">3</div><h3>Transporte</h3><p>Carregamento cuidadoso e viagem com o veículo parceiro selecionado para a sua rota.</p></div>
+                <div class="step"><div class="num">4</div><h3>Entrega e montagem</h3><p>Descarga no destino e montagem dos móveis conforme os serviços contratados.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pagamento -->
+          <section class="section" id="pagamento">
+            <div class="wrap">
+              <div class="section-head">
+                <span class="tag">Pagamento</span>
+                <h2>Pague do jeito que cabe no seu bolso</h2>
+                <p>O valor é fechado na proposta, antes da coleta — e você escolhe a forma de pagar que funciona melhor para você.</p>
+              </div>
+              <div class="pay-grid">
+                <div class="pay-card">
+                  <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+                  <h3>70% na coleta, 30% na entrega</h3>
+                  <p>É o padrão da Nerys: você paga a maior parte quando a mudança é coletada e só quita o restante quando recebe tudo no destino.</p>
+                </div>
+                <div class="pay-card">
+                  <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+                  <h3>Cartão de crédito em até 12x</h3>
+                  <p>Prefere parcelar? Dá para pagar em até 12x no cartão, juros da maquininha sob consulta. O pagamento é feito por link enviado pela equipe na contratação — você paga de onde estiver, sem maquininha física.</p>
+                </div>
+                <div class="pay-card">
+                  <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 9L12 21l-7.5-9z"/><path d="M4.5 12h15"/></svg></div>
+                  <h3>Pix e transferência</h3>
+                  <p>Para quem prefere resolver à vista, o Pix e a transferência bancária seguem disponíveis, nas condições combinadas na proposta.</p>
+                </div>
+              </div>
+              <div class="pay-split">
+                <div class="pay-step">
+                  <span class="pay-pct">70%</span>
+                  <span class="pay-txt">na coleta, quando a sua mudança sai da origem</span>
+                </div>
+                <span class="pay-arrow" aria-hidden="true">→</span>
+                <div class="pay-step">
+                  <span class="pay-pct">30%</span>
+                  <span class="pay-txt">na entrega, com tudo conferido no destino</span>
+                </div>
+                <p class="pay-note">No cartão de crédito, dá para parcelar em até 12x no cartão, juros da maquininha sob consulta; o pagamento é feito por link enviado pela equipe na contratação.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Cobertura -->
+          <section class="section alt" id="cobertura">
+            <div class="wrap">
+              <div class="coverage">
+                <div>
+                  <div class="section-head" style="margin-bottom:0">
+                    <span class="tag">Cobertura</span>
+                    <h2>Atendemos todo o Brasil</h2>
+                    <p>Mudanças residenciais e empresariais para qualquer estado. Nossa base no Vale do Paraíba garante resposta rápida em toda a região Sudeste.</p>
+                  </div>
+                  <ul>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Base em São José dos Campos, com atendimento em Pindamonhangaba, Taubaté e Jacareí</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Rotas frequentes para São Paulo, Guarulhos, Rio de Janeiro, Minas Gerais e Goiás</li>
+                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Fretes de retorno e aproveitamento conforme a disponibilidade da rota</li>
+                  </ul>
+                  <div class="chips">
+                    <span class="chip">Sudeste</span><span class="chip">Sul</span><span class="chip">Centro-Oeste</span><span class="chip">Nordeste</span><span class="chip">Norte</span>
+                  </div>
+                </div>
+                <video data-bg src="assets/video-03.mp4" poster="assets/poster-03.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo de caminhão baú viajando em rodovia brasileira, representando as rotas interestaduais da Nerys"></video>
+              </div>
+            </div>
+          </section>
+
+          <!-- Avaliações -->
+          <section class="section" id="avaliacoes">
+            <div class="wrap">
+              <div class="section-head">
+                <span class="tag">Avaliações</span>
+                <h2>Quem mudou com a Nerys, recomenda</h2>
+                <p>Avaliação de cliente é a prova que a Nerys leva a sério — por isso ela fica em destaque, e não escondida no fim da página.</p>
+              </div>
+              <div class="rev-band">
+                <div class="rev-stat">
+                  <div class="big">Brasil inteiro</div>
+                  <p>mudanças para qualquer estado</p>
+                  <span>Base no Vale do Paraíba (SP)</span>
+                </div>
+                <div class="rev-stat">
+                  <div class="big"><span class="stars" aria-label="5 estrelas">★★★★★</span></div>
+                  <p>Avaliações de clientes no Google</p>
+                  <span>Atendimento elogiado da cotação à entrega</span>
+                </div>
+                <div class="rev-stat">
+                  <div class="big">7 anos</div>
+                  <p>de mudanças residenciais e empresariais</p>
+                  <span>Atendimento em todo o Brasil</span>
+                </div>
+              </div>
+              <div class="testimonial">
+                <div class="avatar">AP</div>
+                <div>
+                  <div class="stars" aria-label="Avaliação de 5 estrelas">★★★★★</div>
+                  <blockquote>“Excelente atendimento desde a cotação, contratação dos serviços e finalização do mesmo! Parabéns ao Fabio pelo excelente atendimento!”</blockquote>
+                  <div class="who"><strong>Anelise Piccinin</strong> · Avaliação pública no Google</div>
+                </div>
+              </div>
+              <div class="rev-cta">
+                <p><strong>Já fez sua mudança com a Nerys?</strong> Sua avaliação ajuda o próximo cliente a mudar com segurança.</p>
+                <a class="btn btn-red btn-sm" href="https://www.facebook.com/nerystransportesoficial" target="_blank" rel="noopener">Avaliar no Facebook</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- FAQ -->
+          <section class="section tint" id="faq">
+            <div class="wrap">
+              <div class="section-head">
+                <span class="tag">Dúvidas frequentes</span>
+                <h2>Perguntas e respostas</h2>
+              </div>
+              <div class="faq-list">
+                <div class="faq-item open">
+                  <button class="faq-q" aria-expanded="true">Quanto custa uma mudança residencial?
+                    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-a">O valor depende da quantidade de itens, da distância, da necessidade de embalagem especial e do veículo (Fiorino, van ou caminhão). Você recebe um orçamento completo e personalizado, com avaliação presencial ou por vídeo, sem compromisso.</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" aria-expanded="false">Vocês fazem embalagem completa?
+                    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-a">Sim, a embalagem profissional pode ser contratada junto ao transporte ou separadamente, conforme a disponibilidade. Informe os itens para receber uma proposta específica.</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" aria-expanded="false">Como funciona o pagamento?
+                    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-a">Você escolhe como pagar: o padrão da Nerys é 70% na coleta e 30% na entrega, e também dá para parcelar em até 12x no cartão, juros da maquininha sob consulta, por link de pagamento enviado pela equipe na contratação. Pix e transferência também são aceitos. Todas as condições são confirmadas na proposta antes da contratação. Veja os detalhes na seção <a href="#pagamento" style="color:var(--red);font-weight:600">Pagamento</a>.</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" aria-expanded="false">Como acompanho a minha mudança durante a viagem?
+                    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-a">O veículo da sua mudança viaja com rastreador: durante a viagem, a equipe passa as atualizações de posição e status e a previsão de entrega, conforme combinado antes da contratação. Na seção <a href="#rastreio" style="color:var(--red);font-weight:600">Rastreamento</a> desta página você consulta o status da sua mudança pelo WhatsApp.</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" aria-expanded="false">A mudança tem seguro de carga?
+                    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-a">Consulte as opções de cobertura de carga antes da contratação. Disponibilidade, limites e condições são confirmados na proposta.</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" aria-expanded="false">O que é o frete de retorno?
+                    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="faq-a">É o aproveitamento de um caminhão que faria a viagem de volta vazio. Quando há uma rota compatível com a sua mudança, o custo do transporte pode ficar menor. Consulte a disponibilidade para a sua origem e destino.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CTA final -->
+          <section class="final-cta">
+            <video class="bg" data-bg src="assets/video-03.mp4" poster="assets/poster-03.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+            <div class="final-cta-inner">
+            <h2>Pronto para mudar sem estresse?</h2>
+            <p>Fale com a equipe da Nerys e receba um orçamento completo para a sua rota.</p>
+            <a class="btn-wa-final" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20mudan%C3%A7a." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp — (12) 98134-5142">
+              <span class="wa-ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+              <span class="wa-txt">
+                <span class="wa-label">Chamar no WhatsApp</span>
+                <span class="wa-num">(12) 98134-5142</span>
+              </span>
+            </a>
+            </div>
+          </section>
+
+          <!-- Rodapé -->
+          <footer class="site-footer">
+            <div class="wrap">
+              <div class="foot-grid">
+                <div>
+                  <h3>Nerys Transportes</h3>
+                  <p>Sua mudança tratada com responsabilidade e precisão: residencial, empresarial e interestadual, em todo o Brasil.</p>
+                </div>
+                <div>
+                  <h3>Navegação</h3>
+                  <ul>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#como-funciona">Como funciona</a></li>
+                    <li><a href="#rastreio">Rastreamento</a></li>
+                    <li><a href="#avaliacoes">Avaliações</a></li>
+                    <li><a href="#pagamento">Pagamento</a></li>
+                    <li><a href="#faq">Dúvidas frequentes</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>Redes sociais</h3>
+                  <ul>
+                    <li><a href="https://www.instagram.com/nerystransportes" target="_blank" rel="noopener">Instagram — @nerystransportes</a></li>
+                    <li><a href="https://www.facebook.com/nerystransportesoficial" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://www.tiktok.com/@fretescompartilhados" target="_blank" rel="noopener">TikTok — @fretescompartilhados</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>Contato</h3>
+                  <p>Rua dos Piquirões, 40 — Sala 312<br />Jd. Aquarius, São José dos Campos/SP<br />CEP 12246-020</p>
+                  <p>WhatsApp: <a href="https://wa.me/5512981345142" target="_blank" rel="noopener">(12) 98134-5142</a><br />E-mail: nerystransportes@gmail.com</p>
+                </div>
+              </div>
+              <div class="foot-bottom">
+                <span>© 2026 Nerys Transportes · CNPJ 46.942.078/0001-26</span>
+                <span>www.nerystransportes.com.br</span>
+              </div>
+            </div>
+          </footer>
+        </div><!-- /site -->
+
+        <a class="wa-float" href="https://wa.me/5512981345142?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20mudan%C3%A7a." target="_blank" rel="noopener" aria-label="Falar no WhatsApp com a Nerys" title="Falar no WhatsApp">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </a>
+
+    <script>
+      // Menu mobile
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+      });
+
+      // FAQ
+      document.querySelectorAll('.faq-item').forEach(function (item) {
+        var btn = item.querySelector('.faq-q');
+        btn.addEventListener('click', function () {
+          var isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      // Orçamento rápido -> WhatsApp com a mensagem pronta
+      document.getElementById('quoteForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var from = document.getElementById('qFrom').value.trim();
+        var to = document.getElementById('qTo').value.trim();
+        var msg = 'Olá! Quero um orçamento de mudança.';
+        if (from || to) {
+          msg = 'Olá! Quero um orçamento de mudança de ' + (from || '—') + ' para ' + (to || '—') + '.';
+        }
+        window.open('https://wa.me/5512981345142?text=' + encodeURIComponent(msg), '_blank');
+      });
+
+      // Rastreamento -> WhatsApp com a consulta pronta
+      document.getElementById('trackForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = document.getElementById('tId').value.trim();
+        var msg = 'Olá! Quero acompanhar o status da minha mudança.';
+        if (id) {
+          msg = 'Olá! Quero acompanhar o status da minha mudança. Minha identificação na contratação: ' + id + '.';
+        }
+        window.open('https://wa.me/5512981345142?text=' + encodeURIComponent(msg), '_blank');
+      });
+
+      // Vídeos de fundo: tocam só quando estão visíveis na tela
+      // e param em aparelhos configurados para reduzir movimento
+      var bgVideos = document.querySelectorAll('video[data-bg]');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) {
+        bgVideos.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+      } else if ('IntersectionObserver' in window) {
+        var bgObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.muted = true; en.target.play().catch(function () {}); }
+            else { en.target.pause(); }
+          });
+        }, { threshold: 0.08 });
+        bgVideos.forEach(function (v) { bgObserver.observe(v); });
+      } else {
+        bgVideos.forEach(function (v) { v.muted = true; v.play().catch(function () {}); });
+      }
+    </script>
+  </body>
+</html>
