@@ -808,6 +808,19 @@
         });
       });
 
+      // Identifica pedidos iniciados pelo link do Perfil da Empresa.
+      var viaPerfilGoogle = new URLSearchParams(window.location.search).get('origem') === 'perfil-google';
+      function comOrigemGoogle(msg) {
+        return viaPerfilGoogle ? msg + ' Vim pelo Perfil da Nerys no Google.' : msg;
+      }
+      if (viaPerfilGoogle) {
+        document.querySelectorAll('a[href^="https://wa.me/5512981345142?text="]').forEach(function (link) {
+          var url = new URL(link.href);
+          url.searchParams.set('text', comOrigemGoogle(url.searchParams.get('text')));
+          link.href = url.toString();
+        });
+      }
+
       // Orçamento rápido -> WhatsApp com a mensagem pronta
       document.getElementById('quoteForm').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -817,7 +830,7 @@
         if (from || to) {
           msg = 'Olá! Quero um orçamento de mudança de ' + (from || '—') + ' para ' + (to || '—') + '.';
         }
-        window.open('https://wa.me/5512981345142?text=' + encodeURIComponent(msg), '_blank');
+        window.open('https://wa.me/5512981345142?text=' + encodeURIComponent(comOrigemGoogle(msg)), '_blank');
       });
 
       // Rastreamento -> WhatsApp com a consulta pronta
