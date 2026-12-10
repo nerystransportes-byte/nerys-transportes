@@ -41,10 +41,11 @@
     return source ? message + '\n\n' + labels[source] : message;
   };
   if (!source) return;
-  document.querySelectorAll('a[href^="https://wa.me/5512981345142"]').forEach(function (link) {
+  document.querySelectorAll('a[data-nerys-orcamento][href^="https://wa.me/5512981345142"]').forEach(function (link) {
     var url = new URL(link.href);
     if (url.hostname !== 'wa.me' || url.pathname !== '/5512981345142') return;
-    var message = url.searchParams.get('text') || 'Olá! Quero um orçamento de mudança.';
+    var message = url.searchParams.get('text');
+    if (!message) return;
     url.searchParams.set('text', window.nerysMensagemOrcamento(message));
     link.href = url.toString();
   });
