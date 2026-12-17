@@ -1,3 +1,28 @@
+/* Google Ads: tag e conversao de contato no clique de WhatsApp/telefone. */
+(function () {
+  'use strict';
+  var tagId = 'AW-18077127422';
+  var sendTo = 'AW-18077127422/65IUCITe-eQcEP6l7KtD';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + tagId;
+    document.head.appendChild(s);
+  }
+  window.gtag('js', new Date());
+  window.gtag('config', tagId);
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('https://wa.me/5512981345142') === 0 || href.indexOf('tel:+5512981345142') === 0) {
+      window.gtag('event', 'conversion', { send_to: sendTo, value: 1.0, currency: 'BRL' });
+    }
+  }, true);
+})();
+
 /* Origem do pedido de orçamento, sem enviar eventos a terceiros. */
 (function () {
   'use strict';
